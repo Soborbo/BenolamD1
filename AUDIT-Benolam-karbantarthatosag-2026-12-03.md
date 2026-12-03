@@ -207,7 +207,8 @@ A `next` és a `better-auth` frissítése a legsürgősebb teendő ebben a list�
 
 ## 6. Módszertan
 
-- Klón: `Soborbo/Benolam`, `main` (shallow), `npm ci`.
+- Klón: `Soborbo/Benolam`, `main` @ `36f2f83` (shallow), `npm ci`.
+- A számok mögötti teljes listák és a duplikáció-mérő script: `audit-data/NYERS-ADATOK.md`, `audit-data/dup.py`.
 - Lefuttatva: `tsc --noEmit` ✅, `eslint .` ✅ (0 hiba és figyelmeztetés), `vitest run` (92 ✅, 10 kihagyva, 2 fájl ❌ remote D1 hiánya miatt), `scripts/check-i18n.ts` ✅ (94 nem használt kulcs), `npm audit --omit=dev`.
 - Sorszámlálás: `wc -l` mappánként és kiterjesztésenként.
 - Halott kód: minden `lib/` és `components/` fájlra import-keresés az összes forrás-, teszt- és scriptmappában; a találatokat egyenként ellenőriztem.
