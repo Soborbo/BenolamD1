@@ -11,10 +11,12 @@ Feladat: a Benolám CRM (Soborbo/Benolam repó) fejlesztési tervének 1. fázis
 
 A Soborbo/BenolamD1 repó `ccr-bc390767-rwe7hr` ágán van egy kész audit és fejlesztési terv. Mielőtt bármihez hozzányúlsz, olvasd el őket ebben a sorrendben:
 
-1. FEJLESZTESI-TERV-Benolam-2026-12-03.md – a döntés (nem újraírás, hanem célzott javítás), a 4 fázis és az „Átadás” szakasz figyelmeztetései.
+1. FEJLESZTESI-TERV-Benolam-2026-12-03.md – a döntés (nem újraírás, hanem célzott javítás), az alapfeltevés, a 4 fázis és az „Átadás” szakasz figyelmeztetései.
 2. AUDIT-Benolam-karbantarthatosag-2026-12-03.md – a megállapítások és az indoklásuk.
 3. audit-data/NYERS-ADATOK.md – a pontos fájllisták és a parancsok, amikkel előálltak.
 4. audit-data/dup.py – a duplikáció-mérő script.
+
+Fontos alapfeltevés: a cégnél senki nem olvas kódot, a karbantartást AI-agentek végzik. Emberi kódátnézés nincs, ezért a tesztek az egyetlen védőháló: minden állítást (pl. „ez a fájl nincs használva”, „a frissítés nem tört el semmit”) futtatással vagy kereséssel igazolj, ne feltételezésből. A fájlok sorszám miatti bontása nem cél; a duplikáció, a halott kód és a tesztek hiánya az.
 
 Az audit a Benolam repó `main` ágának `36f2f83` commitján készült. Először nézd meg, változott-e azóta a `main`. Ha igen, futtasd újra a NYERS-ADATOK.md parancsait, és a friss eredménnyel dolgozz.
 
@@ -39,7 +41,8 @@ Utána olvasd el a Benolam repó saját CLAUDE.md-jét, és tartsd be. Különö
 
 ## Amit NE csinálj
 
-- Ne kezdd el a 2–4. fázist (árazási tesztek, config-összevonás, nagy fájlok bontása). Azok külön feladatok.
+- Ne kezdd el a 2–4. fázist (árazási tesztek, config-összevonás, duplikációk összevonása). Azok külön feladatok.
+- Ne bonts fájlokat pusztán a sorszám miatt, és ne módosítsd a Benolam CLAUDE.md-jét (a 200 soros szabályról a tulajdonos dönt).
 - Ne nyúlj az élő lead webhookhoz és a már lefuttatott migrációkhoz.
 - Ne pusholj a `main` ágra. Dolgozz külön ágon, és PR-t csak akkor nyiss, ha kérik.
 
